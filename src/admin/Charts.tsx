@@ -4,17 +4,17 @@ import { Select } from '../components/forms/Select';
 import { Card, CardHeader } from '../components/core/Card';
 
 // ─── Layout constants (viewBox units) ─────────────────────────────────────────
-const W   = 520;
-const PL  = 44;   // left — Y-axis labels
-const PR  = 10;   // right
-const PT  = 10;   // top
-const PB  = 26;   // bottom — X-axis labels
-const CW  = W - PL - PR;
+const W = 520;
+const PL = 44;   // left — Y-axis labels
+const PR = 10;   // right
+const PT = 10;   // top
+const PB = 26;   // bottom — X-axis labels
+const CW = W - PL - PR;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function fmtVal(v: number): string {
   if (Math.abs(v) >= 10000) return `${(v / 1000).toFixed(0)}k`;
-  if (Math.abs(v) >= 1000)  return `${(v / 1000).toFixed(1)}k`;
+  if (Math.abs(v) >= 1000) return `${(v / 1000).toFixed(1)}k`;
   return v % 1 === 0 ? String(Math.round(v)) : v.toFixed(1);
 }
 

@@ -9,9 +9,9 @@ function hashHue(str: string): number {
 type Status = 'online' | 'away' | 'offline' | 'suspended';
 
 const STATUS_COLOR: Record<Status, string> = {
-  online:    'bg-success',
-  away:      'bg-warning',
-  offline:   'bg-slate-400',
+  online: 'bg-success',
+  away: 'bg-warning',
+  offline: 'bg-slate-400',
   suspended: 'bg-danger',
 };
 

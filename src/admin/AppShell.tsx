@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, type ReactNode } from 'react';
 import { Avatar } from '../components/core/Avatar';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { useNavigate } from './NavigationContext';
-import fitbiteMark from '../../design/assets/fitbite-mark.svg';
+import fitbiteMark from '../assets/fitbite-mark.svg';
 import {
   LayoutDashboard, Users, Utensils, FileClock, Apple, Bell,
   Mail, BarChart3, ScrollText, Settings, ChevronDown, ChevronRight,
@@ -17,16 +17,16 @@ interface NavItem {
 }
 
 const NAV: NavItem[] = [
-  { key: 'dashboard',     label: 'Dashboard',     Icon: LayoutDashboard },
-  { key: 'users',         label: 'Users',          Icon: Users },
-  { key: 'meals',         label: 'Meals',          Icon: Utensils,  caret: true },
-  { key: 'reports',       label: 'Reports',        Icon: FileClock },
-  { key: 'ingredients',   label: 'Ingredients',    Icon: Apple },
-  { key: 'notifications', label: 'Notifications',  Icon: Bell },
-  { key: 'emails',        label: 'Emails',         Icon: Mail },
-  { key: 'analytics',     label: 'Analytics',      Icon: BarChart3, caret: true },
-  { key: 'audit',         label: 'Audit Logs',     Icon: ScrollText },
-  { key: 'settings',      label: 'Settings',       Icon: Settings },
+  { key: 'dashboard', label: 'Dashboard', Icon: LayoutDashboard },
+  { key: 'users', label: 'Users', Icon: Users },
+  { key: 'meals', label: 'Meals', Icon: Utensils, caret: true },
+  { key: 'reports', label: 'Reports', Icon: FileClock },
+  { key: 'ingredients', label: 'Ingredients', Icon: Apple },
+  { key: 'notifications', label: 'Notifications', Icon: Bell },
+  { key: 'emails', label: 'Emails', Icon: Mail },
+  { key: 'analytics', label: 'Analytics', Icon: BarChart3, caret: true },
+  { key: 'audit', label: 'Audit Logs', Icon: ScrollText },
+  { key: 'settings', label: 'Settings', Icon: Settings },
 ];
 
 function NavItemButton({ item, active, onNav }: { item: NavItem; active: string; onNav: (key: string) => void }) {

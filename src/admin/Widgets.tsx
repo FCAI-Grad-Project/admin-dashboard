@@ -12,9 +12,9 @@ export interface Column {
 }
 
 const ICON_MAP: Record<string, LucideIcon> = {
-  eye:           Eye,
-  edit:          Pencil,
-  trash:         Trash2,
+  eye: Eye,
+  edit: Pencil,
+  trash: Trash2,
   'more-vertical': MoreVertical,
 };
 

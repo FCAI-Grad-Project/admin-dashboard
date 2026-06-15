@@ -35,15 +35,15 @@ export function IngredientFormModal({ open, onClose, onSaved, initial }: Props) 
     if (open) {
       setForm(initial
         ? {
-            name: initial.name,
-            serving_size: initial.serving_size,
-            serving_unit: initial.serving_unit,
-            calories_per_100g: initial.calories_per_100g,
-            protein_per_100g: initial.protein_per_100g,
-            carbs_per_100g: initial.carbs_per_100g,
-            fat_per_100g: initial.fat_per_100g,
-            fiber_per_100g: initial.fiber_per_100g,
-          }
+          name: initial.name,
+          serving_size: initial.serving_size,
+          serving_unit: initial.serving_unit,
+          calories_per_100g: initial.calories_per_100g,
+          protein_per_100g: initial.protein_per_100g,
+          carbs_per_100g: initial.carbs_per_100g,
+          fat_per_100g: initial.fat_per_100g,
+          fiber_per_100g: initial.fiber_per_100g,
+        }
         : EMPTY);
       setError('');
     }

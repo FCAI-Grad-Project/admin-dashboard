@@ -21,11 +21,11 @@ function formatDate(dateStr: string): string {
 }
 
 const COLUMNS: Column[] = [
-  { key: 'user',    label: 'User' },
-  { key: 'email',   label: 'Email' },
-  { key: 'role',    label: 'Role' },
-  { key: 'status',  label: 'Status' },
-  { key: 'joined',  label: 'Joined' },
+  { key: 'user', label: 'User' },
+  { key: 'email', label: 'Email' },
+  { key: 'role', label: 'Role' },
+  { key: 'status', label: 'Status' },
+  { key: 'joined', label: 'Joined' },
   { key: 'actions', label: 'Actions', align: 'right', width: 90 },
 ];
 
@@ -48,13 +48,13 @@ export function Users() {
     setLoading(true);
     listUsers({ page, limit: 10, search: search || undefined, role, status })
       .then(({ users: data, meta: m }) => { setUsers(data); setMeta(m); })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setLoading(false));
   }, [page, search, role, status, refetch]);
 
   function handleDelete() {
     if (!deleteTarget) return;
-    deleteUser(deleteTarget.id).then(() => setRefetch(r => r + 1)).catch(() => {});
+    deleteUser(deleteTarget.id).then(() => setRefetch(r => r + 1)).catch(() => { });
   }
 
   function renderCell(row: User, key: string): ReactNode {

@@ -10,10 +10,10 @@ import { broadcastNotification } from '../api/notifications';
 import type { BroadcastTarget } from '../api/notifications';
 
 const TARGET_OPTIONS = [
-  { value: 'ALL',       label: 'All Users' },
-  { value: 'ACTIVE',    label: 'Active Users' },
+  { value: 'ALL', label: 'All Users' },
+  { value: 'ACTIVE', label: 'Active Users' },
   { value: 'SUSPENDED', label: 'Suspended Users' },
-  { value: 'SPECIFIC',  label: 'Specific Users' },
+  { value: 'SPECIFIC', label: 'Specific Users' },
 ];
 
 export function Notifications() {

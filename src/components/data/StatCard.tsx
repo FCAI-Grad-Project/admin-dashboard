@@ -4,10 +4,10 @@ type Tone = 'indigo' | 'green' | 'blue' | 'amber' | 'red';
 
 const ICON_TONE: Record<Tone, string> = {
   indigo: 'bg-indigo-100 text-indigo-600',
-  green:  'bg-green-100 text-green-600',
-  blue:   'bg-blue-100 text-blue-600',
-  amber:  'bg-amber-100 text-amber-600',
-  red:    'bg-red-100 text-red-600',
+  green: 'bg-green-100 text-green-600',
+  blue: 'bg-blue-100 text-blue-600',
+  amber: 'bg-amber-100 text-amber-600',
+  red: 'bg-red-100 text-red-600',
 };
 
 interface StatCardProps extends HTMLAttributes<HTMLDivElement> {

@@ -5,21 +5,21 @@ type Tone = 'neutral' | 'success' | 'danger' | 'warning' | 'info' | 'primary' | 
 const TONE: Record<Tone, string> = {
   neutral: 'bg-slate-100 text-[var(--slate-600)]',
   success: 'bg-success-soft text-success-text',
-  danger:  'bg-danger-soft text-danger-text',
+  danger: 'bg-danger-soft text-danger-text',
   warning: 'bg-warning-soft text-warning-text',
-  info:    'bg-info-soft text-info-text',
+  info: 'bg-info-soft text-info-text',
   primary: 'bg-primary-soft text-primary-active',
-  brand:   'bg-green-100 text-green-700',
+  brand: 'bg-green-100 text-green-700',
 };
 
 const DOT_COLOR: Record<Tone, string> = {
   neutral: 'bg-slate-400',
   success: 'bg-success',
-  danger:  'bg-danger',
+  danger: 'bg-danger',
   warning: 'bg-warning',
-  info:    'bg-info',
+  info: 'bg-info',
   primary: 'bg-primary',
-  brand:   'bg-green-600',
+  brand: 'bg-green-600',
 };
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {

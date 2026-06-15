@@ -1,6 +1,6 @@
-import { apiFetch } from './client';
+import { apiFetch } from "./client";
 
-export type BroadcastTarget = 'ALL' | 'ACTIVE' | 'SUSPENDED' | 'SPECIFIC';
+export type BroadcastTarget = "ALL" | "ACTIVE" | "SUSPENDED" | "SPECIFIC";
 
 export interface BroadcastNotificationPayload {
   title: string;
@@ -16,16 +16,20 @@ export interface BroadcastEmailPayload {
   user_ids?: string[];
 }
 
-export async function broadcastNotification(payload: BroadcastNotificationPayload): Promise<{ sent: number }> {
-  return apiFetch<{ sent: number }>('/admin/actions/broadcast-notification', {
-    method: 'POST',
+export async function broadcastNotification(
+  payload: BroadcastNotificationPayload,
+): Promise<{ sent: number }> {
+  return apiFetch<{ sent: number }>("/admin/actions/broadcast-notification", {
+    method: "POST",
     body: JSON.stringify(payload),
   });
 }
 
-export async function broadcastEmail(payload: BroadcastEmailPayload): Promise<{ sent: number }> {
-  return apiFetch<{ sent: number }>('/admin/actions/broadcast-email', {
-    method: 'POST',
+export async function broadcastEmail(
+  payload: BroadcastEmailPayload,
+): Promise<{ sent: number }> {
+  return apiFetch<{ sent: number }>("/admin/actions/broadcast-email", {
+    method: "POST",
     body: JSON.stringify(payload),
   });
 }
