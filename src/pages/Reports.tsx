@@ -14,10 +14,10 @@ import type { Report } from '../api/reports';
 import type { Meta } from '../api/client';
 
 const STATUS_TONE: Record<string, 'warning' | 'success' | 'neutral'> = {
-  OPEN: 'warning', RESOLVED: 'success', DISMISSED: 'neutral',
+  PENDING: 'warning', RESOLVED: 'success',
 };
 const STATUS_LABEL: Record<string, string> = {
-  OPEN: 'Open', RESOLVED: 'Resolved', DISMISSED: 'Dismissed',
+  PENDING: 'Pending', RESOLVED: 'Resolved',
 };
 
 function formatDate(dateStr: string): string {
@@ -47,11 +47,19 @@ export function Reports() {
   const [viewTarget, setViewTarget] = useState<Report | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    listReports({ page, limit: 10, search: search || undefined, status: statusFilter })
-      .then(({ reports: data, meta: m }) => { setReports(data); setMeta(m); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const { reports: data, meta: m } = await listReports({ page, limit: 10, search: search || undefined, status: statusFilter });
+        if (active) { setReports(data); setMeta(m); }
+      } catch {
+        /* keep previous rows */
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, [page, search, statusFilter, refetch]);
 
   function applyFilter() {
@@ -71,8 +79,8 @@ export function Reports() {
       case 'reason':
         return <span className="text-body">{row.reason}</span>;
       case 'status': {
-        const s = row.status ?? 'OPEN';
-        return <Badge tone={STATUS_TONE[s] ?? 'neutral'} dot={s === 'OPEN'} size="sm">{STATUS_LABEL[s] ?? s}</Badge>;
+        const s = row.status ?? 'PENDING';
+        return <Badge tone={STATUS_TONE[s] ?? 'neutral'} dot={s === 'PENDING'} size="sm">{STATUS_LABEL[s] ?? s}</Badge>;
       }
       case 'date':
         return <span className="text-muted">{formatDate(row.created_at)}</span>;
@@ -101,9 +109,8 @@ export function Reports() {
             onChange={e => setPendingStatus(e.target.value)}
             options={[
               { value: 'all',       label: 'Status: All' },
-              { value: 'OPEN',      label: 'Open' },
+              { value: 'PENDING',   label: 'Pending' },
               { value: 'RESOLVED',  label: 'Resolved' },
-              { value: 'DISMISSED', label: 'Dismissed' },
             ]}
           />
           <Button variant="secondary" iconLeft={<Filter size={15} />} onClick={applyFilter}>Filter</Button>

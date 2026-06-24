@@ -342,19 +342,20 @@ interface DonutSegment { value: number; color: string }
 export function Donut({ segments, size = 150 }: { segments: DonutSegment[]; size?: number }) {
   const total = segments.reduce((s, x) => s + x.value, 0);
   const r = size / 2 - 12, cx = size / 2, cy = size / 2, C = 2 * Math.PI * r;
-  let acc = 0;
+  // Cumulative fraction preceding each segment (computed without mutation).
+  const offsets = segments.map((_, i) =>
+    segments.slice(0, i).reduce((a, s) => a + s.value / total, 0),
+  );
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
       <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--slate-100)" strokeWidth={16} />
       {segments.map((s, i) => {
         const frac = s.value / total;
-        const el = (
+        return (
           <circle key={i} cx={cx} cy={cy} r={r} fill="none" stroke={s.color} strokeWidth={16}
-            strokeDasharray={`${frac * C} ${C}`} strokeDashoffset={-acc * C}
+            strokeDasharray={`${frac * C} ${C}`} strokeDashoffset={-offsets[i] * C}
             transform={`rotate(-90 ${cx} ${cy})`} strokeLinecap="butt" />
         );
-        acc += frac;
-        return el;
       })}
     </svg>
   );

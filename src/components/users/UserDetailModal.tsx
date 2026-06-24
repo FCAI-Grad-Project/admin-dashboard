@@ -20,12 +20,20 @@ export function UserDetailModal({ open, onClose, userId }: Props) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!open || !userId) { setUser(null); return; }
-    setLoading(true);
-    getUserById(userId)
-      .then(setUser)
-      .catch(() => setUser(null))
-      .finally(() => setLoading(false));
+    let active = true;
+    (async () => {
+      if (!open || !userId) { if (active) setUser(null); return; }
+      setLoading(true);
+      try {
+        const u = await getUserById(userId);
+        if (active) setUser(u);
+      } catch {
+        if (active) setUser(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, [open, userId]);
 
   const roleTone = user?.role === 'USER' ? 'neutral' : 'primary';

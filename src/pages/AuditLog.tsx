@@ -15,6 +15,7 @@ import type { Meta } from '../api/client';
 type Tone = 'success' | 'danger' | 'warning' | 'info' | 'neutral';
 
 const ACTION_TONE: Record<AuditAction, Tone> = {
+  USER_CREATED:         'success',
   USER_SUSPENDED:       'danger',
   USER_UNSUSPENDED:     'success',
   USER_DELETED:         'danger',
@@ -29,10 +30,10 @@ const ACTION_TONE: Record<AuditAction, Tone> = {
   INGREDIENT_DELETED:   'warning',
   NOTIFICATION_SENT:    'info',
   EMAIL_SENT:           'info',
-  SETTINGS_UPDATED:     'warning',
 };
 
 const ACTION_LABEL: Record<AuditAction, string> = {
+  USER_CREATED:         'User Created',
   USER_SUSPENDED:       'User Suspended',
   USER_UNSUSPENDED:     'User Unsuspended',
   USER_DELETED:         'User Deleted',
@@ -47,11 +48,11 @@ const ACTION_LABEL: Record<AuditAction, string> = {
   INGREDIENT_DELETED:   'Ingredient Deleted',
   NOTIFICATION_SENT:    'Notification Sent',
   EMAIL_SENT:           'Email Sent',
-  SETTINGS_UPDATED:     'Settings Updated',
 };
 
 const ACTION_FILTER_OPTIONS = [
   { value: 'all',                label: 'Action: All' },
+  { value: 'USER_CREATED',       label: 'User Created' },
   { value: 'MEAL_APPROVED',      label: 'Meal Approved' },
   { value: 'MEAL_REJECTED',      label: 'Meal Rejected' },
   { value: 'USER_SUSPENDED',     label: 'User Suspended' },
@@ -60,7 +61,6 @@ const ACTION_FILTER_OPTIONS = [
   { value: 'REPORT_DISMISSED',   label: 'Report Dismissed' },
   { value: 'NOTIFICATION_SENT',  label: 'Notification Sent' },
   { value: 'EMAIL_SENT',         label: 'Email Sent' },
-  { value: 'SETTINGS_UPDATED',   label: 'Settings Updated' },
 ];
 
 function formatDateTime(dateStr: string) {
@@ -87,11 +87,19 @@ export function AuditLog() {
   const [loading,  setLoading]  = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    listAuditLogs({ page, limit: 10, search: search || undefined, action })
-      .then(({ entries: data, meta: m }) => { setEntries(data); setMeta(m); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const { entries: data, meta: m } = await listAuditLogs({ page, limit: 10, search: search || undefined, action });
+        if (active) { setEntries(data); setMeta(m); }
+      } catch {
+        /* keep previous rows */
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, [page, search, action]);
 
   function renderCell(row: AuditEntry, key: string): ReactNode {
@@ -130,7 +138,6 @@ export function AuditLog() {
         <ShieldCheck size={18} className="text-muted shrink-0" />
         <p className="text-sm text-muted m-0">
           A read-only record of all admin and moderator actions on the platform.
-          <span className="ml-1 text-xs text-subtle">(Mock data — endpoint pending)</span>
         </p>
       </div>
 

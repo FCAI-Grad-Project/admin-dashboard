@@ -31,37 +31,39 @@ export function Login({ onLogin }: LoginProps) {
   }
 
   return (
-    <div className="h-full flex items-center justify-center bg-page">
-      <Card padding="lg" className="w-[380px]">
-        <div className="text-center mb-7">
-          <h1 className="font-bold text-2xl leading-snug text-strong mb-2">FitBite Admin</h1>
-          <p className="text-base leading-normal text-muted">Sign in to your admin account</p>
-        </div>
-        <div className="flex flex-col gap-4">
-          <Input
-            label="Email"
-            type="email"
-            placeholder="admin@fitbite.com"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-            disabled={loading}
-          />
-          <Input
-            label="Password"
-            type="password"
-            placeholder="••••••••"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && handleSubmit()}
-            disabled={loading}
-          />
-          {error && <Badge tone="danger" className="self-start">{error}</Badge>}
-          <Button variant="primary" fullWidth disabled={loading} onClick={handleSubmit}>
-            {loading ? 'Signing in…' : 'Sign in'}
-          </Button>
-        </div>
-      </Card>
+    <div className='h-screen'>
+      <div className="h-full flex items-center justify-center bg-page">
+        <Card padding="lg" className="w-[380px]">
+          <div className="text-center mb-7">
+            <h1 className="font-bold text-2xl leading-snug text-strong mb-2">FitBite Admin</h1>
+            <p className="text-base leading-normal text-muted">Sign in to your admin account</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <Input
+              label="Email"
+              type="email"
+              placeholder="admin@fitbite.com"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+              disabled={loading}
+            />
+            <Input
+              label="Password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+              disabled={loading}
+            />
+            {error && <Badge tone="danger" className="self-start">{error}</Badge>}
+            <Button variant="primary" fullWidth disabled={loading} onClick={handleSubmit}>
+              {loading ? 'Signing in…' : 'Sign in'}
+            </Button>
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

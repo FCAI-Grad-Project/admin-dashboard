@@ -45,11 +45,19 @@ export function Ingredients() {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    listIngredients({ page, limit: 10, search: search || undefined })
-      .then(({ ingredients: data, meta: m }) => { setIngredients(data); setMeta(m); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const { ingredients: data, meta: m } = await listIngredients({ page, limit: 10, search: search || undefined });
+        if (active) { setIngredients(data); setMeta(m); }
+      } catch {
+        /* keep previous rows */
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, [page, search, refetch]);
 
   function handleAction(row: Ingredient, name: string) {
@@ -100,12 +108,14 @@ export function Ingredients() {
       </Card>
 
       <IngredientFormModal
+        key={addOpen ? 'add-open' : 'add-closed'}
         open={addOpen}
         onClose={() => setAddOpen(false)}
         onSaved={() => setRefetch(r => r + 1)}
       />
 
       <IngredientFormModal
+        key={editTarget?.id ?? 'edit-none'}
         open={!!editTarget}
         onClose={() => setEditTarget(null)}
         onSaved={() => setRefetch(r => r + 1)}

@@ -38,6 +38,30 @@ export async function listUsers(
   return apiFetch<{ users: User[]; meta: Meta }>(`/admin/users?${q}`);
 }
 
+export interface CreateUserPayload {
+  email: string;
+  name: string;
+  role?: "USER" | "ADMIN";
+  password: string;
+}
+
+export interface CreatedUser {
+  id: string;
+  email: string;
+  role: "USER" | "ADMIN" | "MODERATOR";
+  account_status: "ACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION";
+  created_at: string;
+}
+
+export async function createUser(
+  payload: CreateUserPayload,
+): Promise<CreatedUser> {
+  return apiFetch<CreatedUser>(`/admin/users`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function updateUserStatus(
   id: string,
   status: "ACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION",

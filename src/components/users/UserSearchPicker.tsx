@@ -19,8 +19,8 @@ export function UserSearchPicker({ selected, onChange, error }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!query.trim()) { setResults([]); setOpen(false); return; }
     const id = setTimeout(() => {
+      if (!query.trim()) { setResults([]); setOpen(false); return; }
       setLoading(true);
       listUsers({ search: query, limit: 8 })
         .then(({ users }) => {

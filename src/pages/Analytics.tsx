@@ -4,7 +4,7 @@ import { Card, CardHeader } from '../components/core/Card';
 import { Badge } from '../components/core/Badge';
 import { Select } from '../components/forms/Select';
 import { StatCard } from '../components/data/StatCard';
-import { LineChart, AreaChart, BarChart, Donut, ChartCard } from '../admin/Charts';
+import { LineChart, AreaChart, BarChart, Donut } from '../admin/Charts';
 import {
   getStats, getUserGrowth, getDailyActive, getPublicMeals,
   getTopReportedMeals, getMealDistribution,
@@ -40,14 +40,25 @@ export function Analytics() {
 
   useEffect(() => {
     const n = Number(days);
-    setLoading(true);
-    Promise.all([
-      getStats(), getUserGrowth(n), getDailyActive(n), getPublicMeals(n),
-      getTopReportedMeals(), getMealDistribution(),
-    ]).then(([s, growth, active, meals, top, dist]) => {
-      setStats(s); setGrowth(growth); setActive(active); setMeals(meals);
-      setTopMeals(top); setMealDist(dist);
-    }).catch(() => { }).finally(() => setLoading(false));
+    let alive = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const [s, growth, active, meals, top, dist] = await Promise.all([
+          getStats(), getUserGrowth(n), getDailyActive(n), getPublicMeals(n),
+          getTopReportedMeals(), getMealDistribution(),
+        ]);
+        if (alive) {
+          setStats(s); setGrowth(growth); setActive(active); setMeals(meals);
+          setTopMeals(top); setMealDist(dist);
+        }
+      } catch {
+        /* keep previous data */
+      } finally {
+        if (alive) setLoading(false);
+      }
+    })();
+    return () => { alive = false; };
   }, [days]);
 
   const donutSegments = mealDist

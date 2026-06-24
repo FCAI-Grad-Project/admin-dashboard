@@ -95,8 +95,8 @@ function MealDetailModal({ open, onClose, meal, onApprove, onReject }: DetailMod
           {([
             ['Calories', `${meal.calories} kcal`],
             ['Ingredients', String(meal.ingredients_count)],
-            ['Created by', meal.created_by.name],
-            ['Email', meal.created_by.email],
+            ['Created by', meal.created_by ?? 'System'],
+            ['Visibility', meal.is_public ? 'Public' : 'Private'],
           ] as [string, string][]).map(([label, value]) => (
             <div key={label}>
               <p className="text-xs font-semibold uppercase tracking-wide text-subtle m-0 mb-0.5">{label}</p>
@@ -142,6 +142,7 @@ export function Meals() {
         setMeals(data);
         setMeta(m);
       } catch {
+        /* keep previous rows */
       }
     });
   }, [page, search, status, mealType, refetch]);
@@ -178,7 +179,7 @@ export function Meals() {
           </span>
         );
       case 'creator':
-        return <span className="text-muted text-sm">{row.created_by.name}</span>;
+        return <span className="text-muted text-sm font-mono">{row.created_by ?? 'System'}</span>;
       case 'calories':
         return <span className="font-bold text-strong tabular-nums">{row.calories}</span>;
       case 'ingredients':

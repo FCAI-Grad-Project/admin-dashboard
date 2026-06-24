@@ -29,11 +29,12 @@ function timeAgo(dateStr: string): string {
   return `${Math.floor(hrs / 24)}d ago`;
 }
 
-const ACTIVITY_DOT: Record<string, string> = {
-  success: 'bg-success',
-  danger:  'bg-danger',
-  info:    'bg-info',
-};
+// `type` is an audit-action string (e.g. MEAL_APPROVED). Pick a dot color by intent.
+function activityDot(type: string): string {
+  if (/_APPROVED|_UNSUSPENDED|_RESOLVED|_CREATED/.test(type)) return 'bg-success';
+  if (/_DELETED|_SUSPENDED|_REJECTED/.test(type)) return 'bg-danger';
+  return 'bg-info';
+}
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -140,7 +141,7 @@ export function Dashboard() {
             <ul className="list-none m-0 p-0 flex flex-col gap-3.5 flex-1">
               {activity.map((a, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${ACTIVITY_DOT[a.type] ?? 'bg-info'}`} />
+                  <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${activityDot(a.type)}`} />
                   <span className="flex-1 text-base text-body">{a.text}</span>
                   <span className="text-xs text-subtle whitespace-nowrap">{timeAgo(a.created_at)}</span>
                 </li>

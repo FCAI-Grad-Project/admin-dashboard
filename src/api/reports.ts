@@ -4,9 +4,12 @@ import type { Meta } from "./client";
 export interface Report {
   user_id: string;
   meal_id: string;
+  type?: string;
   reason: string;
   created_at: string;
-  status?: "OPEN" | "RESOLVED" | "DISMISSED";
+  status?: "PENDING" | "RESOLVED";
+  resolved_at?: string | null;
+  resolved_by?: string | null;
   meal: { id: string; name: string };
   user: { id: string; email: string };
 }
@@ -33,14 +36,10 @@ export async function resolveReport(
   userId: string,
   mealId: string,
 ): Promise<void> {
-  try {
-    await apiFetch<unknown>(`/admin/reports/${userId}/${mealId}`, {
-      method: "PATCH",
-      body: JSON.stringify({ action: "resolve" }),
-    });
-  } catch {
-    // Endpoint not yet implemented — see todo.md
-  }
+  await apiFetch<unknown>(`/admin/reports/${userId}/${mealId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ action: "resolve" }),
+  });
 }
 
 export async function dismissReport(

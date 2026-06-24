@@ -12,6 +12,7 @@ import type { Column } from '../admin/Widgets';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { UserDetailModal } from '../components/users/UserDetailModal';
 import { UserEditModal } from '../components/users/UserEditModal';
+import { UserCreateModal } from '../components/users/UserCreateModal';
 import { listUsers, deleteUser } from '../api/users';
 import type { User } from '../api/users';
 import type { Meta } from '../api/client';
@@ -42,14 +43,22 @@ export function Users() {
   const [viewTarget, setViewTarget] = useState<User | null>(null);
   const [editTarget, setEditTarget] = useState<User | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
-  const [noCreateOpen, setNoCreateOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    listUsers({ page, limit: 10, search: search || undefined, role, status })
-      .then(({ users: data, meta: m }) => { setUsers(data); setMeta(m); })
-      .catch(() => { })
-      .finally(() => setLoading(false));
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const { users: data, meta: m } = await listUsers({ page, limit: 10, search: search || undefined, role, status });
+        if (active) { setUsers(data); setMeta(m); }
+      } catch {
+        /* keep previous rows */
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
   }, [page, search, role, status, refetch]);
 
   function handleDelete() {
@@ -127,7 +136,7 @@ export function Users() {
               { value: 'PENDING_VERIFICATION', label: 'Pending' },
             ]}
           />
-          <Button variant="primary" iconLeft={<Plus size={16} />} onClick={() => setNoCreateOpen(true)}>
+          <Button variant="primary" iconLeft={<Plus size={16} />} onClick={() => setCreateOpen(true)}>
             Add User
           </Button>
         </div>
@@ -142,6 +151,7 @@ export function Users() {
       />
 
       <UserEditModal
+        key={editTarget?.id ?? 'edit-none'}
         open={!!editTarget}
         onClose={() => setEditTarget(null)}
         onSaved={() => setRefetch(r => r + 1)}
@@ -158,13 +168,11 @@ export function Users() {
         danger
       />
 
-      <ConfirmDialog
-        open={noCreateOpen}
-        onClose={() => setNoCreateOpen(false)}
-        title="User creation unavailable"
-        message="Admin-created user accounts are not yet supported. Users must register themselves through the app."
-        confirmLabel="OK"
-        infoOnly
+      <UserCreateModal
+        key={createOpen ? 'create-open' : 'create-closed'}
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={() => setRefetch(r => r + 1)}
       />
     </>
   );

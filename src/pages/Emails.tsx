@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Send, Clock, CheckCircle, XCircle } from 'lucide-react';
 import { Card } from '../components/core/Card';
@@ -11,29 +11,9 @@ import { UserSearchPicker } from '../components/users/UserSearchPicker';
 import type { PickedUser } from '../components/users/UserSearchPicker';
 import { Table, Pagination } from '../admin/Widgets';
 import type { Column } from '../admin/Widgets';
-import { broadcastEmail } from '../api/notifications';
-import type { BroadcastTarget } from '../api/notifications';
-
-// ─── Mock email history ────────────────────────────────────────────────────────
-type EmailStatus = 'SENT' | 'FAILED' | 'PENDING';
-
-interface SentEmail {
-  id: string;
-  subject: string;
-  target: string;
-  recipient_count: number;
-  status: EmailStatus;
-  sent_at: string;
-}
-
-const MOCK_HISTORY: SentEmail[] = [
-  { id: 'e1', subject: 'Welcome to FitBite!', target: 'All Users', recipient_count: 4820, status: 'SENT', sent_at: new Date(Date.now() - 86_400_000).toISOString() },
-  { id: 'e2', subject: 'New features this month', target: 'Active Users', recipient_count: 3210, status: 'SENT', sent_at: new Date(Date.now() - 172_800_000).toISOString() },
-  { id: 'e3', subject: 'Account suspension notice', target: 'Suspended Users', recipient_count: 14, status: 'SENT', sent_at: new Date(Date.now() - 259_200_000).toISOString() },
-  { id: 'e4', subject: 'Password reset instructions', target: 'Specific Users', recipient_count: 3, status: 'SENT', sent_at: new Date(Date.now() - 345_600_000).toISOString() },
-  { id: 'e5', subject: 'Platform maintenance alert', target: 'All Users', recipient_count: 4820, status: 'FAILED', sent_at: new Date(Date.now() - 432_000_000).toISOString() },
-  { id: 'e6', subject: 'Health tips — January edition', target: 'Active Users', recipient_count: 3100, status: 'SENT', sent_at: new Date(Date.now() - 518_400_000).toISOString() },
-];
+import { broadcastEmail, listEmailHistory } from '../api/notifications';
+import type { BroadcastTarget, EmailStatus, SentEmail } from '../api/notifications';
+import type { Meta } from '../api/client';
 
 const STATUS_TONE: Record<EmailStatus, 'success' | 'danger' | 'warning'> = {
   SENT: 'success', FAILED: 'danger', PENDING: 'warning',
@@ -56,10 +36,27 @@ const HISTORY_COLS: Column[] = [
 ];
 
 function HistoryTab() {
+  const [emails, setEmails] = useState<SentEmail[]>([]);
+  const [meta, setMeta] = useState<Meta | null>(null);
   const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
   const limit = 10;
-  const start = (page - 1) * limit;
-  const paged = MOCK_HISTORY.slice(start, start + limit);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      setLoading(true);
+      try {
+        const { emails: data, meta: m } = await listEmailHistory({ page, limit });
+        if (active) { setEmails(data); setMeta(m); }
+      } catch {
+        /* keep previous rows */
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [page]);
 
   function renderCell(row: SentEmail, key: string): ReactNode {
     switch (key) {
@@ -86,17 +83,17 @@ function HistoryTab() {
   }
 
   return (
-    <>
-      <Table columns={HISTORY_COLS} rows={paged} renderCell={renderCell} />
+    <div className={loading ? 'opacity-70 transition-opacity' : ''}>
+      <Table columns={HISTORY_COLS} rows={emails} renderCell={renderCell} />
       <Pagination
-        total={MOCK_HISTORY.length}
-        shown={paged.length}
+        total={meta?.total ?? 0}
+        shown={emails.length}
         label="emails"
         page={page}
-        pages={Math.max(1, Math.ceil(MOCK_HISTORY.length / limit))}
+        pages={meta?.total_pages ?? 1}
         onPageChange={setPage}
       />
-    </>
+    </div>
   );
 }
 

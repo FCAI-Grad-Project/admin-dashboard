@@ -13,10 +13,10 @@ interface Props {
 }
 
 const STATUS_TONE: Record<string, 'warning' | 'success' | 'neutral'> = {
-  OPEN: 'warning', RESOLVED: 'success', DISMISSED: 'neutral',
+  PENDING: 'warning', RESOLVED: 'success',
 };
 const STATUS_LABEL: Record<string, string> = {
-  OPEN: 'Open', RESOLVED: 'Resolved', DISMISSED: 'Dismissed',
+  PENDING: 'Pending', RESOLVED: 'Resolved',
 };
 
 function formatDate(dateStr: string) {
@@ -34,8 +34,6 @@ export function ReportDetailModal({ open, onClose, report, onActionDone }: Props
       onActionDone();
       onClose();
     } catch {
-      // resolveReport already swallows errors
-    } finally {
       setWorking(false);
     }
   }
@@ -52,8 +50,8 @@ export function ReportDetailModal({ open, onClose, report, onActionDone }: Props
     }
   }
 
-  const status = report?.status ?? 'OPEN';
-  const isOpen = status === 'OPEN';
+  const status = report?.status ?? 'PENDING';
+  const isOpen = status === 'PENDING';
 
   return (
     <Modal open={open} onClose={onClose} title="Report Details" size="sm">

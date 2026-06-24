@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Modal } from '../Modal';
 import { Select } from '../forms/Select';
 import { Button } from '../core/Button';
@@ -13,18 +13,12 @@ interface Props {
 }
 
 export function UserEditModal({ open, onClose, onSaved, user }: Props) {
-  const [role, setRole] = useState<string>('USER');
-  const [status, setStatus] = useState<string>('ACTIVE');
+  // State is seeded from `user` on mount; the parent remounts this modal via a
+  // `key` tied to the user id, so the initializers re-run for each target.
+  const [role, setRole] = useState<string>(user?.role ?? 'USER');
+  const [status, setStatus] = useState<string>(user?.account_status ?? 'ACTIVE');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (open && user) {
-      setRole(user.role);
-      setStatus(user.account_status);
-      setError('');
-    }
-  }, [open, user]);
 
   async function handleSave() {
     if (!user) return;

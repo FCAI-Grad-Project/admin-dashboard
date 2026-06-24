@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Modal } from '../Modal';
 import { Input } from '../forms/Input';
 import { Select } from '../forms/Select';
@@ -27,27 +27,22 @@ const EMPTY: IngredientPayload = {
 };
 
 export function IngredientFormModal({ open, onClose, onSaved, initial }: Props) {
-  const [form, setForm] = useState<IngredientPayload>(EMPTY);
+  // Seeded once on mount; the parent remounts this modal via `key`, so the
+  // initializer re-runs for each open (blank for create, prefilled for edit).
+  const [form, setForm] = useState<IngredientPayload>(() => initial
+    ? {
+      name: initial.name,
+      serving_size: initial.serving_size,
+      serving_unit: initial.serving_unit,
+      calories_per_100g: initial.calories_per_100g,
+      protein_per_100g: initial.protein_per_100g,
+      carbs_per_100g: initial.carbs_per_100g,
+      fat_per_100g: initial.fat_per_100g,
+      fiber_per_100g: initial.fiber_per_100g,
+    }
+    : EMPTY);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    if (open) {
-      setForm(initial
-        ? {
-          name: initial.name,
-          serving_size: initial.serving_size,
-          serving_unit: initial.serving_unit,
-          calories_per_100g: initial.calories_per_100g,
-          protein_per_100g: initial.protein_per_100g,
-          carbs_per_100g: initial.carbs_per_100g,
-          fat_per_100g: initial.fat_per_100g,
-          fiber_per_100g: initial.fiber_per_100g,
-        }
-        : EMPTY);
-      setError('');
-    }
-  }, [open, initial]);
 
   function setField<K extends keyof IngredientPayload>(k: K, v: IngredientPayload[K]) {
     setForm(f => ({ ...f, [k]: v }));
