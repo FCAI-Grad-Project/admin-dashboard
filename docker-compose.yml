@@ -1,6 +1,9 @@
 services:
   admin-dashboard:
-    build: .
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: "http://app:3000"
     container_name: admin-dashboard
     restart: unless-stopped
     expose:
