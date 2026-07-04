@@ -1,0 +1,13 @@
+services:
+  admin-dashboard:
+    build: .
+    container_name: admin-dashboard
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks:
+      - grad-project
+
+networks:
+  grad-project:
+    external: true

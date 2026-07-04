@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.git
+.env
+.env.*
+design
+backend_endpoints.json
+todo.md
+*.md
+.vscode
+.idea
