@@ -5,7 +5,7 @@ import { useNavigate } from './NavigationContext';
 import fitbiteMark from '../assets/fitbite-mark.svg';
 import {
   LayoutDashboard, Users, Utensils, FileClock, Apple, Bell,
-  Mail, BarChart3, ScrollText, Settings, ChevronDown, ChevronRight,
+  Mail, BarChart3, ScrollText, ChevronDown, ChevronRight,
   LogOut, type LucideIcon,
 } from 'lucide-react';
 
@@ -26,7 +26,6 @@ const NAV: NavItem[] = [
   { key: 'emails', label: 'Emails', Icon: Mail },
   { key: 'analytics', label: 'Analytics', Icon: BarChart3, caret: true },
   { key: 'audit', label: 'Audit Logs', Icon: ScrollText },
-  { key: 'settings', label: 'Settings', Icon: Settings },
 ];
 
 function NavItemButton({ item, active, onNav }: { item: NavItem; active: string; onNav: (key: string) => void }) {

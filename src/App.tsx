@@ -10,11 +10,10 @@ import { Notifications } from './pages/Notifications';
 import { Emails } from './pages/Emails';
 import { Analytics } from './pages/Analytics';
 import { AuditLog } from './pages/AuditLog';
-import { Settings } from './pages/Settings';
 import { AppShell } from './admin/AppShell';
 import { NavigationContext } from './admin/NavigationContext';
 
-type RouteKey = 'dashboard' | 'users' | 'meals' | 'reports' | 'ingredients' | 'notifications' | 'emails' | 'analytics' | 'audit' | 'settings';
+type RouteKey = 'dashboard' | 'users' | 'meals' | 'reports' | 'ingredients' | 'notifications' | 'emails' | 'analytics' | 'audit';
 
 interface Route {
   title: string;
@@ -32,7 +31,6 @@ const ROUTES: Record<RouteKey, Route> = {
   emails: { title: 'Emails', breadcrumb: ['Emails'], Screen: Emails },
   analytics: { title: 'Analytics', breadcrumb: ['Analytics'], Screen: Analytics },
   audit: { title: 'Audit Logs', breadcrumb: ['Audit Logs'], Screen: AuditLog },
-  settings: { title: 'Settings', breadcrumb: ['Settings'], Screen: Settings },
 };
 
 export default function App() {

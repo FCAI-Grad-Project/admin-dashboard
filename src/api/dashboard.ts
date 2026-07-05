@@ -49,34 +49,3 @@ export async function getMealDistribution(): Promise<MealDistribution> {
   return apiFetch<MealDistribution>("/admin/analytics/meal-distribution");
 }
 
-export interface TopMeal {
-  name: string;
-  report_count: number;
-}
-export interface ActivityItem {
-  text: string;
-  created_at: string;
-  type: string;
-}
-
-export async function getDailyActive(days = 14): Promise<number[]> {
-  const data = await apiFetch<{ buckets: { date: string; count: number }[] }>(
-    `/admin/analytics/daily-active?days=${days}`,
-  );
-  return data.buckets.map((b) => b.count);
-}
-
-export async function getPublicMeals(days = 14): Promise<number[]> {
-  const data = await apiFetch<{ buckets: { date: string; count: number }[] }>(
-    `/admin/analytics/public-meals?days=${days}`,
-  );
-  return data.buckets.map((b) => b.count);
-}
-
-export async function getTopReportedMeals(): Promise<TopMeal[]> {
-  return apiFetch<TopMeal[]>("/admin/analytics/top-reported-meals?limit=5");
-}
-
-export async function getRecentActivity(): Promise<ActivityItem[]> {
-  return apiFetch<ActivityItem[]>("/admin/analytics/recent-activity?limit=10");
-}
