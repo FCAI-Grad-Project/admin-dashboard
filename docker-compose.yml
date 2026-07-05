@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        VITE_API_BASE_URL: "http://app:3000"
+        VITE_API_BASE_URL: ""
     container_name: admin-dashboard
     restart: unless-stopped
     expose:
