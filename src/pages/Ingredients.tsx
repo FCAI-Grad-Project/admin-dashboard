@@ -23,7 +23,6 @@ function macroCell(value: number, colorClass: string, unit = 'g'): ReactNode {
 
 const COLUMNS: Column[] = [
   { key: 'name',    label: 'Ingredient' },
-  { key: 'serving', label: 'Serving Size', width: 130 },
   { key: 'kcal',    label: 'Calories',     align: 'right', width: 100 },
   { key: 'protein', label: 'Protein',      align: 'right', width: 110 },
   { key: 'carbs',   label: 'Carbs',        align: 'right', width: 110 },
@@ -76,8 +75,12 @@ export function Ingredients() {
 
   function renderCell(row: Ingredient, key: string): ReactNode {
     switch (key) {
-      case 'name':    return <span className="text-sm font-semibold leading-snug text-strong">{row.name}</span>;
-      case 'serving': return <span className="text-muted">{row.serving_size} {row.serving_unit}</span>;
+      case 'name':    return (
+        <span className="text-sm font-semibold leading-snug text-strong">
+          {row.emoji && <span className="mr-1.5">{row.emoji}</span>}
+          {row.name}
+        </span>
+      );
       case 'kcal':    return <span className="font-bold text-base leading-none text-strong tabular-nums">{row.calories_per_100g}</span>;
       case 'protein': return macroCell(row.protein_per_100g, 'bg-macro-protein');
       case 'carbs':   return macroCell(row.carbs_per_100g, 'bg-macro-carbs');
